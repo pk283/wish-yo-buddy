@@ -28,7 +28,7 @@ interface Event {
   notes?: string;
 }
 
-export default function SavedCardsScreen() {
+function SavedCardsScreen() {
   const [wishText, setWishText] = useState('');
   const [selectedTone, setSelectedTone] = useState('warm');
   const [isGenerating, setIsGenerating] = useState(false);

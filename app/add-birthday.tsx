@@ -8,58 +8,33 @@ import {
   TouchableOpacity,
   Alert,
   ScrollView,
-  Modal,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Animatable from 'react-native-animatable';
-import { WishYoBuddyColors, WishYoBuddySpacing, WishYoBuddyTypography, RelationshipOptions } from '../../constants/wishyobuddy-theme';
+import { WishYoBuddyColors, WishYoBuddySpacing, WishYoBuddyTypography, RelationshipOptions } from '../constants/wishyobuddy-theme';
+import { router } from 'expo-router';
+import OdometerDatePicker from '../components/ui/OdometerDatePicker';
+import OdometerCountPicker from '../components/ui/OdometerCountPicker';
 
-interface AddBirthdayScreenProps {
-  navigation: any;
-  route: {
-    params: {
-      contactName: string;
-    };
-  };
-}
-
-const AddBirthdayScreen: React.FC<AddBirthdayScreenProps> = ({ navigation, route }) => {
-  const { contactName } = route.params;
-  
-  const [name, setName] = useState(contactName);
-  const [birthday, setBirthday] = useState<Date | null>(null);
-  const [age, setAge] = useState<string>('');
+function AddBirthdayScreen() {
+  const [name, setName] = useState('');
+  const [birthday, setBirthday] = useState<{ day: number; month: number } | null>(null);
+  const [age, setAge] = useState<number | null>(null);
   const [selectedRelationship, setSelectedRelationship] = useState<string>('');
   const [notes, setNotes] = useState('');
-  const [showDatePicker, setShowDatePicker] = useState(false);
-  const [showAgePicker, setShowAgePicker] = useState(false);
 
-  const calculateAge = (birthDate: Date): number => {
+  const calculateAge = (birthDate: { day: number; month: number }): number => {
     const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
+    const currentYear = today.getFullYear();
+    const birthYear = currentYear - (age || 25); // Default age if not provided
     
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-    }
+    // Create a date object for this year's birthday
+    const thisYearBirthday = new Date(currentYear, birthDate.month - 1, birthDate.day);
     
-    return age;
-  };
-
-  const handleDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(false);
-    if (selectedDate) {
-      setBirthday(selectedDate);
-      const calculatedAge = calculateAge(selectedDate);
-      setAge(calculatedAge.toString());
-    }
-  };
-
-  const handleAgeChange = (text: string) => {
-    // Only allow numbers
-    const numericValue = text.replace(/[^0-9]/g, '');
-    setAge(numericValue);
+    // If birthday hasn't occurred this year, subtract 1 from age
+    const ageThisYear = today < thisYearBirthday ? (age || 25) - 1 : (age || 25);
+    
+    return ageThisYear;
   };
 
   const handleSave = () => {
@@ -85,7 +60,7 @@ const AddBirthdayScreen: React.FC<AddBirthdayScreenProps> = ({ navigation, route
       [
         {
           text: 'OK',
-          onPress: () => navigation.navigate('Home')
+          onPress: () => router.push('/(tabs)')
         }
       ]
     );
@@ -100,17 +75,10 @@ const AddBirthdayScreen: React.FC<AddBirthdayScreenProps> = ({ navigation, route
         { 
           text: 'Discard', 
           style: 'destructive',
-          onPress: () => navigation.goBack()
+          onPress: () => router.back()
         },
       ]
     );
-  };
-
-  const formatDate = (date: Date): string => {
-    return date.toLocaleDateString('en-US', { 
-      day: '2-digit', 
-      month: 'short' 
-    });
   };
 
   return (
@@ -123,7 +91,7 @@ const AddBirthdayScreen: React.FC<AddBirthdayScreenProps> = ({ navigation, route
         </View>
         <TouchableOpacity 
           style={styles.userIcon}
-          onPress={() => navigation.goBack()}
+          onPress={() => router.back()}
         >
           <Ionicons name="close" size={32} color={WishYoBuddyColors.background} />
         </TouchableOpacity>
@@ -169,40 +137,20 @@ const AddBirthdayScreen: React.FC<AddBirthdayScreenProps> = ({ navigation, route
           </View>
 
           <View style={styles.dateAgeContainer}>
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={() => setShowDatePicker(true)}
-            >
-              <Ionicons name="calendar-outline" size={20} color={WishYoBuddyColors.primary} />
-              <Text style={styles.dateButtonText}>
-                {birthday ? formatDate(birthday) : 'DD-MMM'}
-              </Text>
-            </TouchableOpacity>
+            <OdometerDatePicker
+              value={birthday || { day: 1, month: 1 }}
+              onValueChange={setBirthday}
+              placeholder="DD-MMM"
+            />
 
-            <TouchableOpacity
-              style={styles.ageButton}
-              onPress={() => setShowAgePicker(true)}
-            >
-              <Ionicons name="person-outline" size={20} color={WishYoBuddyColors.primary} />
-              <Text style={styles.ageButtonText}>
-                {age || 'Approx Age'}
-              </Text>
-            </TouchableOpacity>
+            <OdometerCountPicker
+              value={age || 25}
+              onValueChange={setAge}
+              placeholder="Age"
+              label="Age"
+              maxValue={99}
+            />
           </View>
-
-          {showAgePicker && (
-            <View style={styles.ageInputContainer}>
-              <TextInput
-                style={styles.ageInput}
-                placeholder="Enter age"
-                placeholderTextColor={WishYoBuddyColors.text.light}
-                value={age}
-                onChangeText={handleAgeChange}
-                keyboardType="numeric"
-                maxLength={3}
-              />
-            </View>
-          )}
         </View>
 
         {/* Relationship Selection */}
@@ -285,20 +233,9 @@ const AddBirthdayScreen: React.FC<AddBirthdayScreenProps> = ({ navigation, route
           </Text>
         </TouchableOpacity>
       </View>
-
-      {/* Date Picker Modal */}
-      {showDatePicker && (
-        <DateTimePicker
-          value={birthday || new Date()}
-          mode="date"
-          display="default"
-          onChange={handleDateChange}
-          maximumDate={new Date()}
-        />
-      )}
     </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -408,54 +345,7 @@ const styles = StyleSheet.create({
   dateAgeContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-  },
-  dateButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: WishYoBuddyColors.surface,
-    borderRadius: 12,
-    paddingVertical: WishYoBuddySpacing.md,
-    marginRight: WishYoBuddySpacing.sm,
-    borderWidth: 1,
-    borderColor: WishYoBuddyColors.border,
-  },
-  dateButtonText: {
-    ...WishYoBuddyTypography.body,
-    color: WishYoBuddyColors.text.primary,
-    marginLeft: WishYoBuddySpacing.xs,
-  },
-  ageButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: WishYoBuddyColors.surface,
-    borderRadius: 12,
-    paddingVertical: WishYoBuddySpacing.md,
-    marginLeft: WishYoBuddySpacing.sm,
-    borderWidth: 1,
-    borderColor: WishYoBuddyColors.border,
-  },
-  ageButtonText: {
-    ...WishYoBuddyTypography.body,
-    color: WishYoBuddyColors.text.primary,
-    marginLeft: WishYoBuddySpacing.xs,
-  },
-  ageInputContainer: {
-    marginTop: WishYoBuddySpacing.md,
-  },
-  ageInput: {
-    backgroundColor: WishYoBuddyColors.background,
-    borderRadius: 12,
-    paddingHorizontal: WishYoBuddySpacing.md,
-    paddingVertical: WishYoBuddySpacing.md,
-    borderWidth: 1,
-    borderColor: WishYoBuddyColors.primary,
-    ...WishYoBuddyTypography.body,
-    color: WishYoBuddyColors.text.primary,
-    textAlign: 'center',
+    gap: WishYoBuddySpacing.sm,
   },
   relationshipContainer: {
     paddingHorizontal: WishYoBuddySpacing.md,

@@ -13,7 +13,7 @@ import * as Animatable from 'react-native-animatable';
 import { WishYoBuddyColors, WishYoBuddySpacing, WishYoBuddyTypography, EventTypeConfig } from '../constants/wishyobuddy-theme';
 import { router } from 'expo-router';
 
-export default function SearchNameScreen() {
+function SearchNameScreen() {
   const [contactName, setContactName] = useState('');
   const [selectedEventType, setSelectedEventType] = useState<'birthday' | 'anniversary' | 'custom' | null>(null);
 
@@ -31,13 +31,13 @@ export default function SearchNameScreen() {
     // Navigate to the appropriate add screen based on selected event type
     switch (selectedEventType) {
       case 'birthday':
-        router.push('/add-birthday');
+        router.push('/add-birthday' as any);
         break;
       case 'anniversary':
-        router.push('/add-anniversary');
+        router.push('/add-anniversary' as any);
         break;
       case 'custom':
-        router.push('/add-custom');
+        router.push('/add-custom' as any);
         break;
     }
   };

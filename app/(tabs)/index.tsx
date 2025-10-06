@@ -183,7 +183,7 @@ export default function HomeScreen() {
       </Text>
       <TouchableOpacity
         style={styles.emptyStateButton}
-        onPress={() => router.push('/search-name' as any)}
+        onPress={() => router.push('/add-event' as any)}
       >
         <Text style={styles.emptyStateButtonText}>Add Your First Event</Text>
       </TouchableOpacity>
@@ -246,7 +246,7 @@ export default function HomeScreen() {
       >
         <TouchableOpacity
           style={styles.fab}
-          onPress={() => router.push('/search-name' as any)}
+          onPress={() => router.push('/add-event' as any)}
         >
           <Ionicons name="add" size={24} color={WishYoBuddyColors.background} />
         </TouchableOpacity>
