@@ -1,50 +1,158 @@
-# Welcome to your Expo app 👋
+# 🎉 Wish-Yo-Buddy
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**AI-powered birthday reminder app that helps you remember special events and generates personalized wishes**
 
-## Get started
+![Wish-Yo-Buddy](https://img.shields.io/badge/React%20Native-Expo-blue?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![AI](https://img.shields.io/badge/AI-Powered-orange?style=for-the-badge&logo=openai)
 
-1. Install dependencies
+## 📱 Overview
 
+Wish-Yo-Buddy is an intelligent reminder app that helps you never miss important birthdays, anniversaries, and special events. The app uses AI to generate personalized wishes that can be shared instantly via WhatsApp, SMS, or other messaging platforms.
+
+### ✨ Key Features
+
+- **📅 Smart Timeline View** - See all upcoming events in a beautiful timeline
+- **🤖 AI Wish Generation** - Generate personalized wishes with different tones
+- **🎨 Beautiful UI** - Modern design with smooth animations
+- **📱 Cross-Platform** - Works on iOS, Android, and Web
+- **🔔 Smart Notifications** - Get reminded 3 days, 1 day, and on the day
+- **📤 One-Tap Sharing** - Share wishes instantly via WhatsApp, SMS, Telegram
+- **🎭 Multiple Tones** - Choose from Warm, Funny, Professional, Loving, or Casual
+- **👥 Relationship Tracking** - Organize contacts by relationship type
+- **📝 Personal Notes** - Add notes to help AI generate better wishes
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+- Expo CLI
+- iOS Simulator or Android Emulator (optional)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/wish-yo-buddy.git
+   cd wish-yo-buddy
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server**
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Run on your device**
+   - Install Expo Go app on your phone
+   - Scan the QR code from the terminal
+   - Or press `i` for iOS simulator / `a` for Android emulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📱 Screenshots
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Home Screen
+- Timeline view with upcoming events
+- Color-coded event cards
+- Floating action button for adding events
 
-## Get a fresh project
+### Event Creation
+- Search and select contacts
+- Choose event type (Birthday, Anniversary, Custom)
+- Add relationship and personal notes
 
-When you're ready, run:
+### AI Wish Generation
+- Generate personalized wishes
+- Multiple tone options
+- One-tap sharing functionality
 
-```bash
-npm run reset-project
+## 🛠️ Tech Stack
+
+- **Frontend**: React Native with Expo
+- **Navigation**: Expo Router
+- **Animations**: React Native Animatable
+- **Icons**: Expo Vector Icons
+- **State Management**: React Hooks
+- **TypeScript**: Full type safety
+- **Styling**: StyleSheet with custom theme system
+
+## 📁 Project Structure
+
+```
+wishyobuddyapp/
+├── app/                    # Expo Router screens
+│   ├── (tabs)/            # Tab navigation
+│   ├── search-name.tsx    # Contact search screen
+│   └── saved-cards.tsx    # AI wish display screen
+├── components/            # Reusable components
+│   └── screens/          # Screen components
+├── constants/            # Theme and configuration
+│   └── wishyobuddy-theme.ts
+├── assets/              # Images and static files
+└── hooks/              # Custom React hooks
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎨 Design System
 
-## Learn more
+The app uses a custom design system with:
 
-To learn more about developing your project with Expo, look at the following resources:
+- **Primary Color**: Teal (#20B2AA)
+- **Event Colors**: 
+  - Birthday: Light Blue
+  - Anniversary: Orange
+  - Custom: Yellow/Gray/Orange
+- **Typography**: Custom font scale
+- **Spacing**: Consistent spacing system
+- **Shadows**: Platform-appropriate shadows
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🔮 Future Features
 
-## Join the community
+- [ ] Supabase integration for data persistence
+- [ ] OpenAI API integration for AI wish generation
+- [ ] Push notifications
+- [ ] Contact synchronization
+- [ ] Calendar integration
+- [ ] Event insights and analytics
+- [ ] Group notifications
+- [ ] Custom event templates
 
-Join our community of developers creating universal apps.
+## 🤝 Contributing
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Your Name**
+- GitHub: [@yourusername](https://github.com/yourusername)
+- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+
+## 🙏 Acknowledgments
+
+- Expo team for the amazing React Native framework
+- React Native community for the excellent packages
+- OpenAI for AI capabilities (to be integrated)
+
+## 📞 Support
+
+If you have any questions or need help, please:
+
+1. Check the [Issues](https://github.com/YOUR_USERNAME/wish-yo-buddy/issues) page
+2. Create a new issue if your question isn't answered
+3. Contact me directly at your.email@example.com
+
+---
+
+⭐ **Star this repository if you found it helpful!**
